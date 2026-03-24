@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>ปภ. เทศบาลเมืองลำพูน</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Sarabun', sans-serif; }</style>
+</head>
+<body class="bg-gray-100">
+    <div id="app">
+        <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-sm border-t-8 border-red-600">
+                <h1 class="text-2xl font-bold text-center text-red-600 mb-6">ปภ. เทศบาลเมืองลำพูน</h1>
+                <input type="text" id="user-id" placeholder="รหัสเจ้าหน้าที่ (001-099)" class="w-full mb-4 p-3 border rounded">
+                <input type="password" id="user-pass" placeholder="รหัสผ่าน" class="w-full mb-6 p-3 border rounded">
+                <button onclick="login()" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold">เข้าสู่ระบบ</button>
+            </div>
+        </div>
+
+        <div id="dashboard" class="hidden">
+            <nav class="bg-red-700 text-white p-4 flex justify-between items-center shadow-lg">
+                <span class="font-bold">ระบบปฏิบัติการ ปภ. ลำพูน</span>
+                <button onclick="location.reload()" class="text-sm bg-red-800 px-3 py-1 rounded">ออกจากระบบ</button>
+            </nav>
+            <div id="content" class="p-4 max-w-4xl mx-auto"></div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const id = document.getElementById('user-id').value;
+            const pass = document.getElementById('user-pass').value;
+            
+            if (id === 'Admin000' && pass === '000000') {
+                showAdmin();
+            } else if (id.length === 3 && id === pass) {
+                showUser(id);
+            } else {
+                alert("รหัสไม่ถูกต้อง (เจ้าหน้าที่ใช้ ID เป็นรหัสผ่าน)");
+            }
+        }
+
+        function showAdmin() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('content').innerHTML = `
+                <h2 class="text-xl font-bold mb-4">หน้าจัดการแอดมิน (000)</h2>
+                <input type="text" placeholder="ค้นหารหัสเจ้าหน้าที่..." class="w-full p-2 mb-4 border rounded shadow-sm">
+                <div class="grid gap-2">
+                    ${Array.from({length: 10}, (_, i) => `
+                        <div class="bg-white p-3 rounded shadow flex justify-between items-center">
+                            <span>รหัส: 00${i+1} - นายสมชาย</span>
+                            <button class="bg-blue-500 text-white px-2 py-1 rounded text-sm">จัดการภารกิจ/รูป</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function showUser(id) {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('content').innerHTML = `
+                <div class="bg-white p-6 rounded-xl shadow mb-4 text-center">
+                    <div class="text-4xl mb-2">🚒</div>
+                    <h2 class="text-xl font-bold">รหัสเจ้าหน้าที่: ${id}</h2>
+                    <p class="text-gray-500">ตำแหน่ง: พนักงานกู้ภัย</p>
+                </div>
+                <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 mb-4">
+                    <h3 class="font-bold text-yellow-800">🔔 ภารกิจวันนี้</h3>
+                    <p class="text-sm">ไม่มีภารกิจค้างอยู่ (Update Real-time)</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
